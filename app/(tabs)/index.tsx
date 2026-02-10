@@ -15,7 +15,7 @@ export default function Home(){
 
    useEffect(() => {
       loadBook()
-   },[])
+   },[allBook])
 
    async function loadBook(){
       const data = await AsyncStorage.getItem("book");
@@ -33,18 +33,20 @@ export default function Home(){
 
 
    return(
-    <View style={{alignContent:"center"}}>
+    <View style={{flex:1,backgroundColor:"#1C1C1E",paddingTop:50}}>
+      
 
       <FlatList
+      contentContainerStyle={{paddingBottom:20}}
          data={allBook}
          keyExtractor={(item)=> item.id.toString()}
          renderItem={({item})=>(
-            <View >
+            <View style={{ borderStyle:"solid",borderColor:"#4988C4", borderWidth:1,padding:15,marginBottom:15,borderRadius:15,width:'90%',alignItems:"center",marginTop:10,backgroundColor:"#E3F2fd",alignSelf:"center"}} >
                <Text>รหัส :{item.id} </Text>
                <Text>เรื่อง :{item.name}</Text>
                <Text>ราคา :{item.price} </Text>
-               <TouchableOpacity onPress={() => removeBook(item.id)} style={{backgroundColor:"red",borderStyle:"solid" ,borderWidth:1 ,}}>
-                  <Text style={{color:"white" , textAlign:"center"}}>ลบ</Text>
+               <TouchableOpacity onPress={() => removeBook(item.id)} style={{backgroundColor:"#2C5E8A",paddingVertical:10,paddingHorizontal:20,borderRadius:8,marginTop:10,width:'100%',alignItems:'center'}}>
+                  <Text style={{color:"white" , textAlign:"center",fontWeight:"bold"}}>ลบ</Text>
                </TouchableOpacity>
                </View>
           )}

@@ -14,7 +14,15 @@ export default function Layoout(){
                  }}
             />
             
-        
+             <Tabs.Screen
+                name="add"
+                options={{
+                 title: "กรอกข้อมูล",
+                tabBarIcon: () => (
+                     <Ionicons name="add" size={20} color={"black"}/>
+                 )
+                 }}
+            />    
 
               
         </Tabs>

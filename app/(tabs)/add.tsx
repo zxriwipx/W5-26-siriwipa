@@ -45,8 +45,8 @@ export default function Add(){
 
             )
         }
-
-    return(
+   
+        return(
         <View style={{ alignItems:"center",}}>
             <Text>ชื่อหนังสือ</Text>
             <TextInput value={bookName } onChangeText={setBookName} style={myStyle.input} />
@@ -57,10 +57,46 @@ export default function Add(){
     )
 }
 
+    
+
 const myStyle = StyleSheet.create({
-    input : {
-        width : "80%",
-        marginBottom:4,
-        borderWidth: 1,
-    }
-})
+  container: {
+    flex: 1,
+    backgroundColor: "#1C1C1E", 
+    paddingTop: 50,
+  },
+  container1: {
+    alignSelf: "center",
+    width: "90%",
+    backgroundColor: "#D0E8F2",
+    padding: 20,
+    borderRadius: 20,
+    marginTop: 20,
+  },
+
+  input: {
+    width: "100%",         
+    backgroundColor: "white",  
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 15,  
+    borderWidth: 1,
+    borderColor: "#4988C4",
+    fontSize: 16,
+  },
+
+  text: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#2C5E8A",
+    marginBottom: 5,
+  },
+
+ button: {
+    backgroundColor: "#2C5E8A",
+    padding: 15,
+    borderRadius: 15,
+    alignItems: "center",
+    marginTop: 10,
+  }
+});
